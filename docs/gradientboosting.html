@@ -230,7 +230,7 @@
                 <div style="flex: 1; min-width: 300px;">
                     <h3 style="margin: 0 0 10px 0; color: #111; font-size: 1.35rem;">Gradient Boosting Notebook Link</h3>
                     <p style="margin: 0; font-size: 0.98rem; color: #495057; line-height: 1.6;">
-                        This documented Python Notebook contains the code for the full Gradient Boosting pipeline, from loading and cleaning the data to training, tuning, and testing the models and producing the confusion matrices and visualizations seen on this tab. 
+                      This documented Python Notebook contains the code for the full Gradient Boosting pipeline, from loading and cleaning the data to training, tuning, and testing the models and producing the confusion matrices and visualizations seen on this tab. 
                     </p>
                 </div>
                 <div style="display: flex; align-items: center;">
@@ -245,6 +245,84 @@
             </div>
         </div>
         <!-- END OF NOTEBOOK LINK SECTION -->
+
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Results</h2>
+
+        <div class="content-block">
+          <p>
+            The four ABS classification tasks were evaluated using stratified cross-validation on the training split, tuning boosting rounds (<code>n_estimators</code>), learning rates (<code>learning_rate</code>), and tree depths (<code>max_depth</code>) before testing on a 20% holdout set.
+          </p>
+
+          <h3>Task 1: Batter Challenge Intent (Balanced, 16 Features)</h3>
+
+          <p>
+            Best configuration used <code>n_estimators = 150</code>, <code>learning_rate = 0.10</code>, and <code>max_depth = 5</code> (\(\text{Min CV Error} = \mathbf{0.3878}\)). Achieved 83.24% holdout accuracy with 0.81 recall on <code>Challenged</code> pitches, driven largely by strike-zone coordinates like <code>plateTimeX</code> and <code>plateTimeY_BotDiff</code>.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/BatterIntent_ValidationErrorCurve.png" alt="Gradient Boosting Validation Error Curve for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 6: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/BatterIntent_ConfusionMatrix.png" alt="Gradient Boosting Holdout Confusion Matrix for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 7: .</figcaption>
+          </figure>
+
+          <h3>Task 2: Batter Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
+
+          <p>
+            Best configuration used <code>n_estimators = 50</code>, <code>learning_rate = 0.05</code>, and <code>max_depth = 3</code> (\(\text{Min CV Error} = \mathbf{0.3886}\)). Reached <strong>62.22% holdout accuracy</strong>, with <code>prePitchStrikes</code> and <code>startSpeed</code> as top predictors.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/BatterOutcome_ValidationErrorCurve.png" alt="Gradient Boosting Validation Error Curve for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 8: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/BatterOutcome_ConfusionMatrix.png" alt="Gradient Boosting Holdout Confusion Matrix for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 9: .</figcaption>
+          </figure>
+
+          <h3>Task 3: Defense Challenge Intent (Balanced, 16 Features)</h3>
+
+          <p>
+            Best configuration used <code>n_estimators = 150</code>, <code>learning_rate = 0.10</code>, and <code>max_depth = 5</code> (\(\text{Min CV Error} = \mathbf{0.3528}\)). Achieved a project-best <strong>90.85% holdout accuracy</strong>, capturing 89.8% of defensive challenges.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/DefIntent_ValidationErrorCurve.png" alt="Gradient Boosting Validation Error Curve for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 10: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/DefIntent_ConfusionMatrix.png" alt="Gradient Boosting Holdout Confusion Matrix for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 11: .</figcaption>
+          </figure>
+
+          <h3>Task 4: Defense Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
+
+          <p>
+            Best configuration used <code>n_estimators = 50</code>, <code>learning_rate = 0.05</code>, and <code>max_depth = 3</code> (\(\text{Min CV Error} = \mathbf{0.3694}\)). Reached <strong>61.60% holdout accuracy</strong>, with <code>inning</code> and <code>runnerOn1st</code> leading feature importance.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/DefOutcome_ValidationErrorCurve.png" alt="Gradient Boosting Validation Error Curve for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 12: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/gradientboosting/DefOutcome_ConfusionMatrix.png" alt="Gradient Boosting Holdout Confusion Matrix for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 13: .</figcaption>
+          </figure>
+
 
       </div>
     </section>
