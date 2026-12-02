@@ -66,7 +66,7 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <h1>GradientBoosting</h1>
+      <h1>Gradient Boosting</h1>
       <p class="hero-subtitle"></p>
       <p></p>
     </div>
@@ -81,6 +81,59 @@
         <h2>Gradient Boosting Overview</h2>
 
         <div class="content-block">
+          <p>
+            Gradient Boosting is an ensemble technique that fits shallow trees sequentially to negative gradients (pseudo-residuals) of a loss function to correct prior errors. In ABS analytics, it models non-linear relationships between zone coordinates and game leverage.
+          </p>
+
+          <h3>1. Running Sum of Trees Fit to Negative Gradients</h3>
+
+          <p>
+            The ensemble starts with an initial prediction \(F_0(x)\) and adds scaled trees \(h_m(x)\) targeting pseudo-residuals \(r_{im}\) at each stage \(m = 1, \dots, M\):
+          </p>
+          
+          <div class="card my-3 shadow-sm">
+            <div class="card-body bg-light">
+              <h5 class="card-title font-weight-bold text-dark">Negative Gradient (Pseudo-Residual) Formula</h5>
+              <div class="text-center py-2 text-primary font-weight-bold" style="font-size: 1.2rem;">
+                $$r_{im} = -\left[\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}\right]_{F(x) = F_{m-1}(x)}$$
+              </div>
+              <p class="card-text small text-muted mb-0">
+                For binary log-loss, this simplifies to the residual between the true label \(y_i\) and prior probability \(p_{i,m-1}\): \(r_{im} = y_i - p_{i,m-1}\).
+              </p>
+            </div>
+          </div>
+
+          <h3>2. Learning Rate Shrinkage &amp; Overfitting Trade-Off</h3>
+
+          <p>
+            Each new tree is weighted by a learning rate \(\eta \in (0, 1]\) during the update step:
+          </p>
+          
+          <div class="card my-3 shadow-sm">
+            <div class="card-body bg-light">
+              <h5 class="card-title font-weight-bold text-dark">Gradient Boosting Additive Update Rule</h5>
+              <div class="text-center py-2 text-primary font-weight-bold" style="font-size: 1.2rem;">
+                $$F_m(x) = F_{m-1}(x) + \eta \cdot h_m(x)$$
+              </div>
+            </div>
+          </div>
+          
+          <p>
+            Balancing \(\eta\) and <code>n_estimators</code> is essential: large learning rates or excessive trees risk memorizing training noise, whereas smaller learning rates yield smoother decision boundaries.
+          </p>
+
+          <h3>3. Application to the ABS Challenge Research Project</h3>
+
+          <p>
+            Gradient Boosting is evaluated across four pitch-level binary classification tasks:
+          </p>
+          
+          <ul>
+            <li><strong>Batter Challenge Intent:</strong> Predicting hitter appeal behavior using spatial margins and game context.</li>
+            <li><strong>Batter Challenge Outcome:</strong> Predicting whether a batter challenge is overturned using situational metadata.</li>
+            <li><strong>Defense Challenge Intent:</strong> Predicting pitcher or catcher appeals to the automated zone.</li>
+            <li><strong>Defense Challenge Outcome:</strong> Predicting whether a defensive appeal results in an overturned call.</li>
+          </ul>
        
         </div>
 
