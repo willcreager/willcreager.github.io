@@ -81,9 +81,57 @@
         <h2>XGBoost Overview</h2>
 
         <div class="content-block">
-       
+          <p>
+            Extreme Gradient Boosting (XGBoost) is a scalable gradient boosting framework designed for speed and generalization. It optimizes a second-order Taylor expansion of the loss function and integrates explicit structural regularization into its objective, helping prevent overfitting on edge-case data like ABS analytics.
+          </p>
+          
+          <h3>1. Regularized Objective Function</h3>
+          
+          <p>
+            XGBoost minimizes an objective function \(\mathcal{L}(\phi)\) that integrates training loss with a complexity penalty \(\Omega(f_k)\):
+          </p>
+          
+          <div class="card my-3 shadow-sm">
+            <div class="card-body bg-light">
+              <h5 class="card-title font-weight-bold text-dark">XGBoost Regularized Objective Formula</h5>
+              <div class="text-center py-2 text-primary font-weight-bold" style="font-size: 1.2rem;">
+                $$\mathcal{L}(\phi) = \sum_{i=1}^{n} l(y_i, \hat{y}_i) + \sum_{k=1}^{K} \Omega(f_k), \quad \text{where } \Omega(f) = \gamma T + \frac{1}{2}\lambda \sum_{j=1}^{T} w_j^2$$
+              </div>
+              <p class="card-text small text-muted mb-0">
+                Here, \(T\) represents terminal leaves, \(w_j\) is leaf weight, \(\gamma\) penalizes branch splits, and \(\lambda\) applies L2 regularization to leaf weights.
+              </p>
+            </div>
+          </div>
+          
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/XGBOverview_Diagram1.png" alt="XGBoost Regularized Objective Penalizes Tree Complexity and Extreme Weights" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 1: .</figcaption>
+          </figure>
+          
+          <h3>2. Early Stopping on a Validation Set</h3>
+          
+          <p>
+            To prevent overfitting across boosting iterations, XGBoost evaluates out-of-sample log-loss on a validation set, halting training automatically if performance stops improving over a set patience window (e.g., <code>early_stopping_rounds=20</code>).
+          </p>
+          
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/XGBOverview_Diagram2.png" alt="XGBoost Early Stopping Halts Training When Validation Loss Plateaus" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 2: .</figcaption>
+          </figure>
+          
+          <h3>3. Application to the ABS Challenge Research Project</h3>
+          
+          <p>
+            The XGBoost framework is applied to four binary classification tasks within the ABS analytics pipeline:
+          </p>
+          
+          <ul>
+            <li><strong>Batter Challenge Intent:</strong> Modeling a hitter's decision to appeal a called strike.</li>
+            <li><strong>Batter Challenge Outcome:</strong> Predicting whether a batter's challenge results in an overturned call.</li>
+            <li><strong>Defense Challenge Intent:</strong> Predicting whether a pitcher or catcher appeals a called ball.</li>
+            <li><strong>Defense Challenge Outcome:</strong> Determining if a defensive appeal successfully overturns a called ball.</li>
+          </ul>      
         </div>
-
       </div>
     </section>
 
