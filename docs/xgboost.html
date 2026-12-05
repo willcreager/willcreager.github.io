@@ -105,7 +105,7 @@
           
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/XGBOverview_Diagram1.png" alt="XGBoost Regularized Objective Penalizes Tree Complexity and Extreme Weights" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 1: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 1: Conceptual breakdown of XGBoost's regularized objective function, illustrating how split penalties (\(\gamma T\)) prune weak leaves and L2 regularization (\(\frac{1}{2}\lambda \sum w_j^2\)) smooths extreme leaf weights.</figcaption>
           </figure>
           
           <h3>2. Early Stopping on a Validation Set</h3>
@@ -116,7 +116,7 @@
           
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/XGBOverview_Diagram2.png" alt="XGBoost Early Stopping Halts Training When Validation Loss Plateaus" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 2: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 2: Illustration of validation log-loss monitoring with <code>early_stopping_rounds=20</code>, halting training at the optimal iteration before overfitting degrades generalization.</figcaption>
           </figure>
           
           <h3>3. Application to the ABS Challenge Research Project</h3>
@@ -247,85 +247,85 @@
           <h3>Task 1: Batter Challenge Intent (Balanced, 16 Features)</h3>
 
           <p>
-            The optimal 50-tree model (\(\eta = 0.10, \text{max\_depth} = 6, \lambda = 5.0\)) achieved <strong>81.44% accuracy</strong> (Macro F1 = 0.59) on the holdout set, with high recall (0.84 for challenged pitches) driven primarily by two-strike counts (<code>prePitchStrikes</code>) and zone boundary distances.
+            The optimal 50-tree model (\(\eta = 0.10, \text{max_depth} = 6, \lambda = 5.0\)) achieved <strong>81.44% accuracy</strong> (Macro F1 = 0.59) on the holdout set, with high recall (0.84 for challenged pitches) driven primarily by two-strike counts (<code>prePitchStrikes</code>) and zone boundary distances.
           </p>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterIntent_ValidationCurve.png" alt="XGBoost Validation Curve for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 6: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 6: Validation Macro F1 progression across boosting rounds for Batter Challenge Intent, showing the winning <code>lr = 0.1</code>, <code>max_depth = 6</code>, <code>reg_lambda = 5.0</code> configuration peaking at its early-stopped iteration of <code>n_estimators = 50</code> (Val Macro F1 = 0.5932).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterIntent_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 7: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 7: Untouched holdout test confusion matrix for balanced XGBoost on Batter Challenge Intent, achieving 81.44% overall accuracy and capturing 84.2% of active hitter challenges (802 / 953).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterIntent_FeatureImportance.png" alt="XGBoost Feature Importance for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 8: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 8: Gain-based feature importance ranking for Batter Challenge Intent, highlighting two-strike counts (<code>prePitchStrikes</code>) and horizontal/vertical strike-zone border margins as the primary decision drivers.</figcaption>
           </figure>
 
           <h3>Task 2: Batter Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
 
           <p>
-            Using 13 non-spatial features, a parsimonious 15-tree model reached <strong>60.13% accuracy</strong> on holdout data, leaning on base runners (<code>runnerOn1st</code>) and strike counts.
+            Using 13 non-spatial features, a parsimonious 15-tree model (\(\eta = 0.10, \text{max_depth} = 4, \lambda = 5.0\)) reached <strong>60.13% accuracy</strong> on holdout data, leaning on base runners (<code>runnerOn1st</code>) and strike counts.
           </p>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterOutcome_ValidationCurve.png" alt="XGBoost Validation Curve for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 9: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 9: Validation accuracy curve across boosting rounds for Batter Challenge Outcome; both <code>max_depth = 4</code> and <code>max_depth = 6</code> early-stopped at tree 15 with an identical validation accuracy of 0.5804, with the shallower <code>max_depth = 4</code> model selected as the more parsimonious configuration.</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterOutcome_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 10: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 10: Untouched holdout test confusion matrix for XGBoost on Batter Challenge Outcome using 13 non-spatial features, recording 60.13% overall accuracy (336 Confirmed and 237 Overturned calls predicted correctly).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/BatterOutcome_FeatureImportance.png" alt="XGBoost Feature Importance for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 11: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 11: Gain-based feature importance ranking for Batter Challenge Outcome, showing <code>runnerOn1st</code>, <code>prePitchStrikes</code>, and <code>inning</code> as the strongest non-spatial predictors.</figcaption>
           </figure>
 
           <h3>Task 3: Defense Challenge Intent (Balanced, 16 Features)</h3>
 
           <p>
-            The winning 95-tree ensemble achieved <strong>89.17% accuracy</strong> with a 0.93 recall on defensive appeals, heavily weighted by horizontal and vertical zone margins.
+            The winning 95-tree ensemble (\(\eta = 0.10, \text{max_depth} = 6, \lambda = 5.0\)) achieved <strong>89.17% accuracy</strong> with a 0.93 recall on defensive appeals, heavily weighted by horizontal and vertical zone margins.
           </p>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefIntent_ValidationCurve.png" alt="XGBoost Validation Curve for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 12: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 12: Validation Macro F1 curve across boosting rounds for Defense Challenge Intent, showing the winning <code>lr = 0.1</code>, <code>max_depth = 6</code>, <code>reg_lambda = 5.0</code> model reaching a peak Macro F1 of 0.6240 at its early-stopped round of <code>n_estimators = 95</code>.</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefIntent_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 13: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 13: Untouched holdout test confusion matrix for balanced XGBoost on Defense Challenge Intent, achieving 89.17% overall accuracy and capturing 93.1% of true defensive challenges (1,078 / 1,158).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefIntent_FeatureImportance.png" alt="XGBoost Feature Importance for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 14: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 14: Gain-based feature importance ranking for Defense Challenge Intent, where horizontal and vertical strike-zone coordinates (<code>plateTimeX</code>, <code>plateTimeY_topDiff</code>, and <code>plateTimeY_BotDiff</code>) account for over 70% of total split gain.</figcaption>
           </figure>
 
           <h3>Task 4: Defense Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
 
           <p>
-            An early-stopped 27-tree model yielded <strong>62.73% accuracy</strong>—the highest outcome accuracy in the study—effectively capturing overturned calls (0.86 recall).
+            An early-stopped 27-tree model (\(\eta = 0.10, \text{max_depth} = 4, \lambda = 5.0\)) yielded <strong>62.73% accuracy</strong>—the highest outcome accuracy in the study—effectively capturing overturned calls (0.86 recall).
           </p>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefOutcome_ValidationCurve.png" alt="XGBoost Validation Curve for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 15: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 15: Validation accuracy curve across boosting rounds for Defense Challenge Outcome, showing the winning <code>lr = 0.1</code>, <code>max_depth = 4</code>, <code>reg_lambda = 5.0</code> configuration peaking at its early-stopped round of <code>n_estimators = 27</code> (Val accuracy = 0.6331).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefOutcome_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 16: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 16: Untouched holdout test confusion matrix for XGBoost on Defense Challenge Outcome using 13 non-spatial features, achieving a study-best outcome accuracy of 62.73% with 0.86 recall on overturned calls (577 / 672).</figcaption>
           </figure>
 
           <figure style="margin: var(--spacing-lg) auto; text-align: left;">
             <img src="images/figures/xgboost/DefOutcome_FeatureImportance.png" alt="XGBoost Feature Importance for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
-            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 17: .</figcaption>
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 17: Gain-based feature importance ranking for Defense Challenge Outcome, led by <code>runnerOn1st</code>, <code>inning</code>, <code>prePitchStrikes</code>, and <code>prePitchBalls</code>.</figcaption>
           </figure>
         </div>
 
@@ -402,8 +402,12 @@
 
         <div class="content-block">
           <p>
-            On non-spatial outcome tasks, accuracies clustered narrowly between 59.6% and 62.7%, indicating that forecasting exact officiating reversals without comprehensive 3D ball-flight data remains bounded by inherent game-state uncertainty.
-          </p>        
+            Evaluating XGBoost across the ABS classification pipeline demonstrates how structural regularization (\(\lambda = 5.0, \gamma = 0.1\)) and early stopping produce compact, high-performing ensembles without over-growing trees. On the imbalanced player challenge intent tasks, early-stopped depth-6 models achieved 81.44% holdout accuracy for batters (at 50 trees, capturing 84.2% of active challenges) and 89.17% holdout accuracy for defense (at 95 trees, capturing 93.1% of fielding appeals), closely rivaling standard Gradient Boosting while requiring substantially fewer boosting iterations. Gain-based feature importance rankings confirm that horizontal and vertical strike-zone border margins (<code>plateTimeX</code>, <code>plateTimeY_topDiff</code>, and <code>plateTimeY_BotDiff</code>) alongside two-strike count pressure (<code>prePitchStrikes</code>) govern player appeal thresholds.
+          </p>
+          
+          <p>
+            On the non-spatial challenge outcome tasks, early stopping halted training rapidly at 15 trees for batters (60.13% holdout accuracy) and 27 trees for defense (achieving a study-best 62.73% holdout accuracy with 0.86 overturn recall), preventing the ensembles from memorizing noise in situational metadata. Across all six classifier families evaluated in this study—Hybrid Naïve Bayes, Decision Trees, Logistic Regression, AdaBoost, Gradient Boosting, and XGBoost—non-spatial outcome accuracies clustered tightly within a 59.6% to 62.7% band. This cross-model convergence confirms that while game-state context such as baserunner occupancy, inning leverage, and ball-strike counts provides a consistent directional edge over random guessing, predicting exact officiating reversals requires direct 3D ball-tracking coordinates.
+          </p>       
         </div>
       </div>
     </section>
