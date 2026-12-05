@@ -51,9 +51,10 @@
               <li><a href="pca.html" class="nav-link">PCA</a></li>
               <li><a href="naivebayes.html" class="nav-link active">Naive Bayes</a></li>
               <li><a href="dectrees.html" class="nav-link">Decision Trees</a></li>
-              <li><a href="svms.html" class="nav-link">SVMs</a></li>
               <li><a href="regression.html" class="nav-link">Regression</a></li>
-              <li><a href="nn.html" class="nav-link">NN</a></li>
+              <li><a href="adaboost.html" class="nav-link">AdaBoost</a></li>
+              <li><a href="gradientboosting.html" class="nav-link">GradientBoosting</a></li>
+              <li><a href="xgboost.html" class="nav-link">XGBoost</a></li>
             </ul>
           </li>
           <li><a href="conclusions.html" class="nav-link">Conclusions</a></li>
@@ -119,6 +120,33 @@
               Where \(N_{yit}\) tracks how many times feature \(i\) took on category value \(t\) within target class \(y\), and \(n_i\) is the total number of unique categories available for feature \(i\).
             </p>
           </ul>
+
+          <h3>How Multinomial Naive Bayes Trains and Predicts</h3>
+
+          <p>
+            To understand how discrete count models operate in practice, consider a plain-language walkthrough of Multinomial Naive Bayes:
+          </p>
+          
+          <ul>
+            <li>
+              <strong>Step 1 — Training (Estimating Priors and Feature Likelihoods):</strong> During training, the algorithm first calculates the prior probability \(P(y)\) for each target class by dividing the number of training examples belonging to class \(y\) by the total number of training examples. Next, it groups all training rows by class, sums the counts of every feature across all rows in class \(y\) to obtain the denominator \(N_y\), and counts how many times each individual feature \(i\) appears in that class (\(N_{yi}\)). Dividing \(N_{yi}\) by \(N_y\) produces the learned likelihood table \(P(X_i \mid y)\) for every feature-class pair.
+            </li>
+            <li>
+              <strong>Step 2 — Prediction (Scoring and Classifying New Observations):</strong> When a new, unseen observation arrives, the classifier evaluates each candidate class independently. For a given class \(y\), it starts with the class prior \(P(y)\) and multiplies it by the learned likelihood \(P(X_i \mid y)\) for every feature present in the new observation (raising each likelihood to the observed count \(X_i\) of that feature, or equivalently adding log-probabilities to prevent numerical underflow). After computing a joint score for every class, the model normalizes the scores so they sum to \(1\) and assigns the observation to the class with the highest posterior probability.
+            </li>
+          </ul>
+          
+          <div class="card my-3 shadow-sm">
+            <div class="card-body bg-light">
+              <h5 class="card-title font-weight-bold text-dark">Why Laplace Smoothing (\(\alpha\)) Is Necessary</h5>
+              <p class="card-text">
+                Without smoothing (\(\alpha = 0\)), Multinomial Naive Bayes suffers from the zero-probability problem. If a specific feature never appeared alongside class \(y\) in the training set (\(N_{yi} = 0\)), its unsmoothed conditional probability evaluates to \(P(X_i \mid y) = 0 / N_y = 0\). Because Naive Bayes multiplies the probabilities of all features together, that single zero wipes out the entire product—forcing the final posterior probability for class \(y\) to zero no matter how strongly all other features point toward that class.
+              </p>
+              <p class="card-text mb-0">
+                Laplace smoothing resolves this by adding a small pseudocount \(\alpha &gt; 0\) (most commonly \(\alpha = 1\), known as add-one smoothing) to the numerator of every feature count and adding \(\alpha n\) (where \(n\) is the total number of features) to the denominator so the probabilities still sum to \(1\). This ensures that unseen or rare feature combinations receive a small, non-zero baseline probability rather than breaking the prediction.
+              </p>
+            </div>
+          </div>
           
         </div>
 
@@ -370,9 +398,10 @@
         <a href="pca.html">PCA</a>
         <a href="naivebayes.html">Naive Bayes</a>
         <a href="dectrees.html">Decision Trees</a>
-        <a href="svms.html">SVMs</a>
         <a href="regression.html">Regression</a>
-        <a href="nn.html">NN</a>
+        <a href="adaboost.html">AdaBoost</a>
+        <a href="gradientboosting.html">GradientBoosting</a>
+        <a href="xgboost.html">XGBoost</a>
         <a href="conclusions.html">Conclusions</a>
       </div>
     </div>
