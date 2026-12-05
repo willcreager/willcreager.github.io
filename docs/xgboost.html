@@ -144,7 +144,7 @@
           <h3>1. Categorical Feature One-Hot Encoding</h3>
           
           <p>
-            Because Gradient Boosting requires purely numerical inputs and cannot split directly on raw text strings, nominal pitch classifications were transformed via <strong>One-Hot Encoding</strong>. Raw pitch identifiers (<code>pitchTypeId</code>) were first mapped into three descriptive pitch categories (<code>Fastball</code>, <code>Breaking</code>, and <code>Offspeed</code>) inside a categorical column (<code>pitchTypeCategory</code>), and then expanded using <code>pd.get_dummies()</code> into three binary indicator columns:
+            Because, like Gradient Boosting and AdaBoost, XGBoost requires purely numerical inputs and cannot split directly on raw text strings, nominal pitch classifications were transformed via <strong>One-Hot Encoding</strong>. Raw pitch identifiers (<code>pitchTypeId</code>) were first mapped into three descriptive pitch categories (<code>Fastball</code>, <code>Breaking</code>, and <code>Offspeed</code>) inside a categorical column (<code>pitchTypeCategory</code>), and then expanded using <code>pd.get_dummies()</code> into three binary indicator columns:
           </p>
 
           <ul>
@@ -231,6 +231,180 @@
         </div>
         <!-- END OF NOTEBOOK LINK SECTION -->
 
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Results</h2>
+
+        <div class="content-block">
+          <p>
+            Across all four ABS classification tasks, <code>XGBClassifier</code> models were tuned across regularized configurations (learning rates \(\eta \in \{0.05, 0.10\}\), depths \(\text{max\_depth} \in \{4, 6\}\), and L2 regularization \(\lambda \in \{1.0, 5.0\}\)) with early stopping, then evaluated on untouched holdout test sets.
+          </p>
+
+          <h3>Task 1: Batter Challenge Intent (Balanced, 16 Features)</h3>
+
+          <p>
+            The optimal 50-tree model (\(\eta = 0.10, \text{max\_depth} = 6, \lambda = 5.0\)) achieved <strong>81.44% accuracy</strong> (Macro F1 = 0.59) on the holdout set, with high recall (0.84 for challenged pitches) driven primarily by two-strike counts (<code>prePitchStrikes</code>) and zone boundary distances.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterIntent_ValidationCurve.png" alt="XGBoost Validation Curve for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 6: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterIntent_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 7: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterIntent_FeatureImportance.png" alt="XGBoost Feature Importance for Batter Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 8: .</figcaption>
+          </figure>
+
+          <h3>Task 2: Batter Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
+
+          <p>
+            Using 13 non-spatial features, a parsimonious 15-tree model reached <strong>60.13% accuracy</strong> on holdout data, leaning on base runners (<code>runnerOn1st</code>) and strike counts.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterOutcome_ValidationCurve.png" alt="XGBoost Validation Curve for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 9: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterOutcome_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 10: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/BatterOutcome_FeatureImportance.png" alt="XGBoost Feature Importance for Batter Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 11: .</figcaption>
+          </figure>
+
+          <h3>Task 3: Defense Challenge Intent (Balanced, 16 Features)</h3>
+
+          <p>
+            The winning 95-tree ensemble achieved <strong>89.17% accuracy</strong> with a 0.93 recall on defensive appeals, heavily weighted by horizontal and vertical zone margins.
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefIntent_ValidationCurve.png" alt="XGBoost Validation Curve for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 12: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefIntent_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 13: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefIntent_FeatureImportance.png" alt="XGBoost Feature Importance for Defense Challenge Intent" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 14: .</figcaption>
+          </figure>
+
+          <h3>Task 4: Defense Challenge Outcome (Unweighted, 13 Non-Spatial Features)</h3>
+
+          <p>
+            An early-stopped 27-tree model yielded <strong>62.73% accuracy</strong>—the highest outcome accuracy in the study—effectively capturing overturned calls (0.86 recall).
+          </p>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefOutcome_ValidationCurve.png" alt="XGBoost Validation Curve for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 15: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefOutcome_ConfusionMatrix.png" alt="XGBoost Holdout Confusion Matrix for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 16: .</figcaption>
+          </figure>
+
+          <figure style="margin: var(--spacing-lg) auto; text-align: left;">
+            <img src="images/figures/xgboost/DefOutcome_FeatureImportance.png" alt="XGBoost Feature Importance for Defense Challenge Outcome" style="max-width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow-md);">
+            <figcaption style="margin-top: var(--spacing-sm); color: var(--cu-dark-gray); font-size: 0.9rem; font-style: italic;">Figure 17: .</figcaption>
+          </figure>
+        </div>
+
+        <h3>Master Cross-Model Comparison Across All Six Classifiers</h3>
+
+        <div class="content-block">
+          <p>
+            Below are the final classification results, comparing the accuracies of all six models on all four binary classification tasks:
+          </p>
+
+          <table border="1" class="table table-striped table-hover" style="width: 100%; border-collapse: collapse; text-align: left; padding: 8px;">
+              <thead style="background-color: #0056b3; color: white;">
+                <tr>
+                  <th>Classifier Family</th>
+                  <th>1. Batter Intent</th>
+                  <th>2. Batter Outcome</th>
+                  <th>3. Defense Intent</th>
+                  <th>4. Defense Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-left font-weight-bold">Hybrid Naïve Bayes</td>
+                  <td>53.32%</td>
+                  <td>61.59%</td>
+                  <td>52.39%</td>
+                  <td>60.57%</td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">Decision Trees</td>
+                  <td>79.70%</td>
+                  <td>61.50%</td>
+                  <td>85.20%</td>
+                  <td>61.60%</td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">Logistic Regression</td>
+                  <td>74.15%</td>
+                  <td>59.60%</td>
+                  <td>61.02%</td>
+                  <td>62.04%</td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">AdaBoost</td>
+                  <td><strong>83.83%</strong></td>
+                  <td>59.92%</td>
+                  <td>86.22%</td>
+                  <td>61.26%</td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">Gradient Boosting</td>
+                  <td>83.24%</td>
+                  <td><strong>62.22%</strong></td>
+                  <td><strong>90.85%</strong></td>
+                  <td>61.60%</td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">XGBoost</td>
+                  <td>81.44%</td>
+                  <td>60.13%</td>
+                  <td>89.17%</td>
+                  <td><strong>62.73%</strong></td>
+                </tr>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusions -->
+    <section class="section">
+      <div class="container">
+        <h2>Conclusions</h2>
+
+        <div class="content-block">
+          <p>
+            On non-spatial outcome tasks, accuracies clustered narrowly between 59.6% and 62.7%, indicating that forecasting exact officiating reversals without comprehensive 3D ball-flight data remains bounded by inherent game-state uncertainty.
+          </p>        
+        </div>
       </div>
     </section>
 
